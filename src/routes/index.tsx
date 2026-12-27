@@ -104,7 +104,7 @@ function CoachsPage() {
     if (!root || !("IntersectionObserver" in window)) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) return;
-    const selectors = [".head", ".hero .stack", ".hero .card", ".grid > *", ".tl > div", ".chips", ".ctaline", ".card.flat", ".tbox", "#faq details", ".gain > div", ".final .narrow > *", ".notfor > div"];
+    const selectors = [".head", ".hero .stack", ".about .stack", ".hero .card", ".grid > *", ".tl > div", ".chips", ".ctaline", ".card.flat", ".tbox", "#faq details", ".gain > div", ".final .narrow > *", ".notfor > div"];
     const elements = Array.from(new Set(selectors.flatMap(selector => Array.from(root.querySelectorAll<HTMLElement>(selector)))));
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -246,18 +246,17 @@ function CoachsPage() {
         </div>
         <div className="ctaline"><a className="btn" href="#diagnostic">Réserver mon appel</a><p>Ce qu'il te demande, à toi : l'appel, quelques validations pendant le mois, et la visio finale.</p></div>
       </div></section>
-      <section><div className="wrap"><div className="grid w center gap48">
-        <div className="mono douce photo">[Ta photo]</div>
+      <section><div className="narrow about">
         <div className="stack"><p className="sur">Qui je suis</p><h2>Moi, c'est <span className="hl">Aina Razafinimanana</span>.</h2><p className="lead">Ça fait 10 ans que je suis assistante virtuelle. 10 ans à gérer des agendas, des mails, des factures et des outils pour d'autres entrepreneurs.</p><p className="lead">Quand l'IA est arrivée, ça a été une vraie passion.</p><p className="lead">Je vis à Madagascar et je travaille à distance avec des clients francophones.</p><p className="lead">Aujourd'hui, je mets ces 10 ans au service des coachs. Je connais bien leurs semaines, et tout ce qui se passe en coulisses.</p></div>
-      </div></div></section>
+      </div></section>
       <section id="offre" className="alt"><div className="wrap">
         <div className="head"><p className="sur">L'offre</p><h2>Un mois pour tout mettre en place. <span className="hl">Zéro engagement</span> ensuite.</h2></div>
         <div className="grid w stretch">
           <div className="card lg">
             <div className="card-top"><span className="mono douce">Le mois de mise en place</span><span className="pill mono yellow">Prix de lancement</span></div>
             <h3 className="fs28">Ton système sur mesure</h3>
-            <p><span className="price">380 €</span> <span className="douce">TTC</span> &nbsp;<span className="strike">590 € TTC</span></p>
-            <p className="douce small">En 1 fois, ou en 2 fois (2 × 190 €), au choix.</p>
+            <p><span className="price">399 €</span> <span className="douce">TTC</span> &nbsp;<span className="strike">590 € TTC</span></p>
+            <p className="douce small">En 1 fois, ou en 2 fois (2 × 199,50 €), au choix.</p>
             <p className="medium"><strong>3 coachs par mois seulement</strong>, pour que chacune ait toute mon attention.</p>
             <ul className="dots"><li>L'appel et un objectif fixé ensemble</li><li><strong>Jusqu'à 3 automatisations</strong>, choisies selon ton objectif</li><li><strong>Un assistant IA</strong> réglé sur ta méthode et ton style, si ton activité en a besoin</li><li>Les premières automatisations en place dès la semaine 1</li><li>La visio de prise en main en fin de mois</li><li>Les tutos vidéo et ton manuel, à vie</li></ul>
             <div className="stack price-note"><p><strong>Pourquoi ce prix ?</strong></p><p className="douce medium24">Je lance cette offre pour les coachs, et je veux construire mes premiers résultats avec toi. Pas de piège : en échange, je te demanderai seulement ton avis honnête à la fin du mois.</p></div>
@@ -267,7 +266,7 @@ function CoachsPage() {
           <div className="card lg">
             <div className="card-top"><span className="mono douce">Ensuite, si tu veux</span><span className="pill mono mint">Sans engagement</span></div>
             <h3 className="fs28">Je pilote pour toi</h3>
-            <p><span className="price">500 €</span> <span className="douce">/ mois</span></p>
+            <p><span className="price">300 €</span> <span className="douce">/ mois</span></p>
             <ul className="dots"><li><strong>Jusqu'à 5 h par semaine de mon temps, réservées pour toi</strong></li><li><strong>Pilotage</strong> : je fais tourner, je surveille et j'ajuste ton système</li><li><strong>Disponibilité</strong> : tu m'écris, je te réponds en 1 jour ouvré au plus, jamais plus de 24 h</li><li>Je repère et je mets en place les prochaines automatisations</li><li>Je tiens tes procédures à jour</li><li>Un point ensemble chaque mois</li><li>Les heures non utilisées ne sont pas reportées</li><li>Tu arrêtes quand tu veux : tout reste chez toi</li></ul>
             <div className="stack extra"><p><strong>Besoin de moi sur d'autres tâches ?</strong></p><p className="douce">On en parle, et je te fais un devis selon tes besoins.</p></div>
           </div>

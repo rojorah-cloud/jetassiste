@@ -25,3 +25,7 @@
 - [x] Ajouter les mentions légales et le lien de l'accueil, avec les informations de confidentialité vérifiées.
 - [x] Ajouter les icônes d'onglet et Apple, puis vérifier l'absence d'erreur.
 - [x] Mettre à jour le premier appel à 30 à 45 minutes et vérifier les deux pages.
+
+- [x] Retirer la photo de « Qui je suis » et centrer le texte dans une colonne de lecture confortable.
+- [x] Mettre à jour les prix de l’offre (399 €, 2 × 199,50 €, 300 €/mois) partout où ils apparaissent.
+- [x] Vérifier la compilation, le rendu de la section et l’absence des anciens montants.

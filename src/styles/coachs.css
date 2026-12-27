@@ -3,6 +3,7 @@
 .coachs-page a{color:var(--encre)}
 .coachs-page .wrap{max-width:1160px;margin:0 auto}
 .coachs-page .narrow{max-width:820px;margin:0 auto}
+.coachs-page .about{max-width:720px}
 .coachs-page section{padding:96px 24px}
 .coachs-page .alt{background:var(--brume);border:0}
 .coachs-page h1,.coachs-page h2,.coachs-page h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.01em;margin:0}
@@ -115,7 +116,6 @@
 .coachs-page .small{font-size:14px;line-height:22px}.coachs-page .fs14{font-size:14px}.coachs-page .medium{font-size:15px;line-height:22px}.coachs-page .medium24{font-size:15px;line-height:24px}
 .coachs-page .mt32{margin-top:32px}.coachs-page .mt40{margin-top:40px}.coachs-page .mt48{margin-top:48px}
 .coachs-page .stretch{align-items:stretch}.coachs-page .center{align-items:center}
-.coachs-page .photo{aspect-ratio:4/3;background:var(--carte);border:2px dashed var(--trait);border-radius:20px;display:flex;align-items:center;justify-content:center}
 .coachs-page .card-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 .coachs-page .price-note{background:var(--brume);border-radius:16px;padding:16px}
 .coachs-page .self-start{align-self:flex-start}.coachs-page .push{margin-top:auto}
