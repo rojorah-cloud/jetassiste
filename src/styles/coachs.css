@@ -82,6 +82,8 @@
 .coachs-page .checks label{flex-direction:row;align-items:center;gap:10px;font-weight:400;background:var(--carte);border:1.5px solid var(--trait);border-radius:14px;padding:10px 14px;min-height:48px;cursor:pointer}
 .coachs-page .checks input{width:18px;height:18px;accent-color:var(--trait)}
 .coachs-page .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.coachs-page .pilotage-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.coachs-page .pilotage-grid > .card{padding:24px;gap:12px}
 .coachs-page #merci{display:none;margin-top:24px}
 .coachs-page #merci.on{display:flex}
 .coachs-page #resume{white-space:pre-wrap;background:var(--brume);border:2px solid var(--trait);border-radius:8px;padding:16px;font-size:14px;line-height:22px;max-height:260px;overflow:auto}
@@ -122,6 +124,8 @@
 .coachs-page .extra{margin-top:auto;border-top:2px dashed var(--trait);padding-top:16px}
 .coachs-page #err{color:var(--erreur);font-weight:600}
 .coachs-page .footer-logo{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:22px;color:var(--encre)}
+@media(min-width:1000px){.coachs-page #offre .grid.w.stretch{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);align-items:start}}
+@media(max-width:999px){.coachs-page #offre .grid.w.stretch{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.coachs-page .tl > div{border-right:0;border-bottom:1px solid var(--doux)}.coachs-page .tl > div:last-child{border-bottom:0}}
 @media(max-width:760px){
 .coachs-page{padding-bottom:76px;scroll-padding-top:120px}
@@ -129,6 +133,7 @@
 .coachs-page nav{width:100%;order:3;flex-wrap:nowrap;overflow-x:auto;gap:4px;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .coachs-page nav::-webkit-scrollbar{display:none}.coachs-page nav .btn{display:none}.coachs-page nav a.lk{white-space:nowrap}
 .coachs-page section{padding:64px 20px}.coachs-page .final{padding:80px 20px}.coachs-page .head{margin-bottom:32px}
+.coachs-page .pilotage-grid{grid-template-columns:minmax(0,1fr)}
 .coachs-page .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:12px 16px;background:var(--page);border-top:2px solid var(--trait);gap:12px;align-items:center;justify-content:space-between}
 .coachs-page .mbar p{font-size:14px;line-height:20px}.coachs-page .mbar .btn{min-height:44px;padding:10px 16px;font-size:12px}
 }

@@ -265,9 +265,37 @@ function CoachsPage() {
           </div>
           <div className="card lg">
             <div className="card-top"><span className="mono douce">Ensuite, si tu veux</span><span className="pill mono mint">Sans engagement</span></div>
-            <h3 className="fs28">Je pilote pour toi</h3>
-            <p><span className="price">300 €</span> <span className="douce">/ mois</span></p>
-            <ul className="dots"><li><strong>Jusqu'à 5 h par semaine de mon temps, réservées pour toi</strong></li><li><strong>Pilotage</strong> : je fais tourner, je surveille et j'ajuste ton système</li><li><strong>Disponibilité</strong> : tu m'écris, je te réponds en 1 jour ouvré au plus, jamais plus de 24 h</li><li>Je repère et je mets en place les prochaines automatisations</li><li>Je tiens tes procédures à jour</li><li>Un point ensemble chaque mois</li><li>Les heures non utilisées ne sont pas reportées</li><li>Tu arrêtes quand tu veux : tout reste chez toi</li></ul>
+            <h3 className="fs28">Ensuite, tu choisis qui te suit</h3>
+            <div className="card flat green"><p><strong>Dans les deux cas, c'est moi qui construis ton système.</strong></p></div>
+            <div className="pilotage-grid">
+              <div className="card">
+                <div className="card-top"><h3 className="fs22">Pilotage avec Aina</h3><span className="pill mono yellow">Places limitées</span></div>
+                <p><span className="price">300 €</span> <span className="douce">/ mois</span></p>
+                <ul className="dots">
+                  <li>Je suis ton interlocutrice directe, au quotidien et pour la stratégie.</li>
+                  <li>Un point ensemble chaque mois, avec moi.</li>
+                  <li>Jusqu'à 5 h par semaine de mon temps, réservées pour toi</li>
+                  <li>Pilotage : je fais tourner, je surveille et j'ajuste ton système</li>
+                  <li>Disponibilité : réponse en 1 jour ouvré au plus, jamais plus de 24 h</li>
+                  <li>Je repère et je mets en place les prochaines automatisations</li>
+                  <li>Je tiens tes procédures à jour</li>
+                </ul>
+              </div>
+              <div className="card">
+                <div className="card-top"><h3 className="fs22">Pilotage avec mon équipe</h3><span className="pill mono mint">Tarif doux</span></div>
+                <p><span className="price">200 €</span> <span className="douce">/ mois</span></p>
+                <ul className="dots">
+                  <li>Une personne de mon équipe est ton interlocutrice principale : elle facilite tout et t'aide à bien comprendre ton système.</li>
+                  <li>Je suis en copie de tout, pour assurer la continuité. Si elle n'est pas disponible, je prends le relais, ou un autre membre de l'équipe le fait.</li>
+                  <li>Un point ensemble chaque mois avec mon équipe, et un bilan chaque trimestre avec moi.</li>
+                  <li>Jusqu'à 5 h par semaine de temps réservé pour toi</li>
+                  <li>Même suivi : pilotage, ajustements, procédures à jour, prochaines automatisations</li>
+                  <li>Réponse en 1 jour ouvré au plus, jamais plus de 24 h</li>
+                </ul>
+              </div>
+            </div>
+            <p className="douce">Mon temps est limité. Mon équipe me permet d'accueillir plus de coachs, avec un tarif plus doux et le même système, construit par moi.</p>
+            <ul className="dots"><li>Les heures non utilisées ne sont pas reportées</li><li>Tu arrêtes quand tu veux : tout reste chez toi</li></ul>
             <div className="stack extra"><p><strong>Besoin de moi sur d'autres tâches ?</strong></p><p className="douce">On en parle, et je te fais un devis selon tes besoins.</p></div>
           </div>
         </div>
