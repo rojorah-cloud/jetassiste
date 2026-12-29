@@ -1,0 +1,33 @@
+/* Contact and audit only: layout additions on top of the scoped coach stylesheet. */
+.coachs-page.sub-page{min-height:100vh;padding-bottom:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.coachs-page.sub-page main{flex:1}
+.coachs-page.sub-page h1{font-size:clamp(32px,4.4vw,46px)}
+.coachs-page.sub-page .center-block{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.coachs-page.sub-page .sticker{border:2px solid var(--trait);box-shadow:var(--ombre)}
+.coachs-page.sub-page .cards2{display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.coachs-page.sub-page .tight{padding-top:0}
+.coachs-page.sub-page .quote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(20px,2.4vw,26px);line-height:1.4}
+.coachs-page.sub-page .steps-bar{height:6px;background:var(--brume)}
+.coachs-page.sub-page .steps-bar div{height:100%;background:var(--corail);transition:width .5s ease}
+.coachs-page.sub-page .form-wrap{max-width:680px;margin:0 auto}
+.coachs-page.sub-page form{gap:28px}
+.coachs-page.sub-page form section{padding:0;display:flex;flex-direction:column;gap:24px}
+.coachs-page.sub-page input[type=url]{font:inherit;color:var(--encre);background:var(--carte);border:1.5px solid var(--trait);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+.coachs-page.sub-page .req{color:var(--corail);margin-left:4px}
+.coachs-page.sub-page .checks.one{grid-template-columns:minmax(0,1fr)}
+.coachs-page.sub-page .checks label.on{background:var(--menthe);box-shadow:var(--ombre-sm)}
+.coachs-page.sub-page .actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:8px}
+.coachs-page.sub-page button.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:var(--ombre);animation:none}
+.coachs-page.sub-page .form-error{color:var(--erreur);font-weight:600}
+.coachs-page.sub-page footer .wrap{align-items:flex-start}
+.coachs-page.sub-page footer .about-col{max-width:420px;display:flex;flex-direction:column;gap:8px}
+.coachs-page.sub-page footer ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.coachs-page.sub-page footer .legal-line{width:100%;border-top:1px solid var(--doux);padding-top:16px}
+@media(max-width:760px){
+.coachs-page.sub-page header{padding:12px 16px}
+.coachs-page.sub-page nav{width:auto;order:0;flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:8px}
+.coachs-page.sub-page nav .btn{display:inline-flex}
+.coachs-page.sub-page .cards2{grid-template-columns:minmax(0,1fr)}
+.coachs-page.sub-page .actions{flex-direction:column-reverse}
+.coachs-page.sub-page .actions .btn{width:100%}
+}

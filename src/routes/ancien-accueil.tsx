@@ -21,7 +21,7 @@ export const Route = createFileRoute("/ancien-accueil")({
         content:
           "Transformez votre activité en système. Audit personnalisé, sans engagement.",
       },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Jetassiste — Opérations & automatisation" },
       {
         name: "twitter:description",

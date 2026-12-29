@@ -2,32 +2,38 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitAudit, type AuditInput } from "@/lib/audit.functions";
-import { StrawberryMascot } from "@/components/StrawberryMascot";
+import { CONTACT_EMAIL } from "@/lib/coachs-form";
+import { COACHS_FONTS_URL, SITE_URL } from "@/lib/site";
+import coachsCss from "@/styles/coachs.css?url";
+import pagesCss from "@/styles/pages-coachs.css?url";
+
+const title = "Audit gratuit — Jetassiste";
+const shareDescription = "Transforme ton activité en système. Audit personnalisé, sans engagement.";
+const pageUrl = `${SITE_URL}/audit`;
 
 export const Route = createFileRoute("/audit")({
   head: () => ({
     meta: [
-      { title: "Audit gratuit — Jetassiste" },
+      { title },
       {
         name: "description",
         content:
-          "Répondez à quelques questions et recevez une analyse personnalisée des tâches que vous pourriez simplifier ou automatiser dans votre activité.",
+          "Réponds à quelques questions et reçois une analyse personnalisée des tâches que tu pourrais simplifier ou automatiser dans ton activité.",
       },
-      { property: "og:title", content: "Audit gratuit — Jetassiste" },
+      { property: "og:title", content: title },
       { property: "og:type", content: "website" },
-      {
-        property: "og:description",
-        content: "Transformez votre activité en système. Audit personnalisé, sans engagement.",
-      },
-      { property: "og:url", content: "/audit" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Audit gratuit — Jetassiste" },
-      {
-        name: "twitter:description",
-        content: "Transformez votre activité en système. Audit personnalisé, sans engagement.",
-      },
+      { property: "og:description", content: shareDescription },
+      { property: "og:url", content: pageUrl },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: shareDescription },
     ],
-    links: [{ rel: "canonical", href: "/audit" }],
+    links: [
+      { rel: "canonical", href: pageUrl },
+      { rel: "stylesheet", href: coachsCss },
+      { rel: "stylesheet", href: pagesCss },
+      { rel: "stylesheet", href: COACHS_FONTS_URL },
+    ],
   }),
   component: AuditPage,
 });
@@ -169,261 +175,248 @@ function AuditPage() {
 
   if (done) {
     return (
-      <div className="theme-pop min-h-screen bg-background text-foreground font-sans px-6 py-20">
-        <div className="max-w-xl mx-auto text-center animate-reveal">
-          <StrawberryMascot className="w-24 mx-auto mb-8 animate-floaty" />
-          <span className="inline-block px-4 py-0.5 mb-8 rounded-full bg-coral pop-shadow font-script text-xl text-primary-foreground">
-            Demande reçue
-          </span>
-          <h1 className="font-display text-4xl md:text-5xl leading-[1.1] mb-6 text-balance">
-            Merci pour votre demande.
-          </h1>
-          <p className="text-muted text-lg leading-relaxed mb-4">
-            Votre activité semble présenter plusieurs opportunités d'optimisation et
-            d'automatisation.
-          </p>
-          <p className="text-muted text-lg leading-relaxed mb-10">
-            Afin que nous puissions échanger sur votre situation et identifier les actions
-            prioritaires, je vous invite à réserver un rendez-vous.
-          </p>
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-8 py-4 bg-coral text-primary-foreground font-semibold rounded-full pop-shadow pop-press"
-          >
-            Réserver mon rendez-vous
-          </a>
-          <div className="mt-12 text-xs text-muted">
-            <Link to="/" className="underline underline-offset-4 hover:text-foreground">
-              Retour à l'accueil
-            </Link>
-          </div>
-        </div>
+      <div className="coachs-page sub-page">
+        <main>
+          <section>
+            <div className="narrow center-block animate-reveal">
+              <span className="pill mono yellow">Demande reçue</span>
+              <h1>Merci pour ta demande.</h1>
+              <p className="lead douce">
+                Ton activité semble présenter plusieurs opportunités d'optimisation et
+                d'automatisation.
+              </p>
+              <p className="lead douce">
+                Afin que nous puissions échanger sur ta situation et identifier les actions
+                prioritaires, je t'invite à réserver un rendez-vous.
+              </p>
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn main mt32"
+              >
+                Réserver mon rendez-vous
+              </a>
+              <p className="small mt32">
+                <Link to="/">Retour à l'accueil</Link>
+              </p>
+            </div>
+          </section>
+        </main>
+        <PageFooter />
       </div>
     );
   }
 
   return (
-    <div className="theme-pop min-h-screen bg-background text-foreground font-sans">
-      <header className="border-b border-border">
-        <div className="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link to="/" className="font-display italic text-xl font-semibold tracking-tight">
-            Jetassiste.
+    <div className="coachs-page sub-page">
+      <header>
+        <div className="wrap">
+          <Link className="logo" to="/">
+            Jetassiste
           </Link>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+          <span className="mono douce">
             Étape {step} / {STEPS}
           </span>
         </div>
-        <div className="h-1 bg-border">
-          <div
-            className="h-full bg-accent transition-all duration-500 ease-out"
-            style={{ width: `${(step / STEPS) * 100}%` }}
-          />
-        </div>
       </header>
+      <div className="steps-bar">
+        <div style={{ width: `${(step / STEPS) * 100}%` }} />
+      </div>
 
-      <main className="max-w-2xl mx-auto px-6 pt-12 pb-24">
-        <div className="mb-12 text-center">
-          <h1 className="font-display text-3xl md:text-4xl leading-tight mb-4 text-balance">
-            Découvrez ce que vous pourriez automatiser dans votre activité
-          </h1>
-          <p className="text-muted leading-relaxed text-pretty">
-            Répondez à quelques questions rapides (3 minutes) et recevez une analyse
-            personnalisée des tâches qui pourraient être simplifiées ou automatisées dans votre
-            entreprise.
-          </p>
-        </div>
+      <main>
+        <section>
+          <div className="form-wrap">
+            <div className="head center-block">
+              <h1>Découvre ce que tu pourrais automatiser dans ton activité</h1>
+              <p className="douce">
+                Réponds à quelques questions rapides (3 minutes) et reçois une analyse personnalisée
+                des tâches qui pourraient être simplifiées ou automatisées dans ton entreprise.
+              </p>
+            </div>
 
-        <form onSubmit={onSubmit} className="space-y-8" noValidate>
-          {step === 1 && (
-            <section className="space-y-6 animate-reveal">
-              <Field label="Nom complet" required>
-                <input
-                  type="text"
-                  required
-                  value={data.fullName}
-                  onChange={(e) => update("fullName", e.target.value)}
-                  className={inputCls}
-                />
-              </Field>
-              <Field label="Email" required>
-                <input
-                  type="email"
-                  required
-                  value={data.email}
-                  onChange={(e) => update("email", e.target.value)}
-                  className={inputCls}
-                />
-              </Field>
-              <Field label="Entreprise" required>
-                <input
-                  type="text"
-                  required
-                  value={data.company}
-                  onChange={(e) => update("company", e.target.value)}
-                  className={inputCls}
-                />
-              </Field>
-              <Field label="Site internet (facultatif)">
-                <input
-                  type="url"
-                  placeholder="https://"
-                  value={data.website}
-                  onChange={(e) => update("website", e.target.value)}
-                  className={inputCls}
-                />
-              </Field>
-            </section>
-          )}
-
-          {step === 2 && (
-            <section className="space-y-8 animate-reveal">
-              <Field label="Quel est votre métier ?" required>
-                <input
-                  type="text"
-                  required
-                  placeholder="Coach, consultant, formateur…"
-                  value={data.profession}
-                  onChange={(e) => update("profession", e.target.value)}
-                  className={inputCls}
-                />
-              </Field>
-              <Field label="Combien de clients accompagnez-vous chaque mois ?" required>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {CLIENTS.map((c) => (
-                    <RadioCard
-                      key={c.value}
-                      name="clients"
-                      value={c.value}
-                      label={c.label}
-                      checked={data.clientsPerMonth === c.value}
-                      onChange={() => update("clientsPerMonth", c.value)}
+            <form onSubmit={onSubmit} noValidate>
+              {step === 1 && (
+                <section className="animate-reveal">
+                  <Field label="Nom complet" required>
+                    <input
+                      type="text"
+                      required
+                      value={data.fullName}
+                      onChange={(e) => update("fullName", e.target.value)}
                     />
-                  ))}
-                </div>
-              </Field>
-            </section>
-          )}
-
-          {step === 3 && (
-            <section className="space-y-8 animate-reveal">
-              <Field
-                label="Quelles tâches vous prennent le plus de temps ?"
-                hint="Plusieurs choix possibles"
-                required
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {TASKS.map((t) => (
-                    <CheckboxCard
-                      key={t}
-                      label={t}
-                      checked={data.timeConsumingTasks.includes(t)}
-                      onChange={() => toggle("timeConsumingTasks", t)}
+                  </Field>
+                  <Field label="Email" required>
+                    <input
+                      type="email"
+                      required
+                      value={data.email}
+                      onChange={(e) => update("email", e.target.value)}
                     />
-                  ))}
-                </div>
-              </Field>
-              <Field
-                label="Quels outils utilisez-vous actuellement ?"
-                hint="Plusieurs choix possibles"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {TOOLS.map((t) => (
-                    <CheckboxCard
-                      key={t}
-                      label={t}
-                      checked={data.tools.includes(t)}
-                      onChange={() => toggle("tools", t)}
+                  </Field>
+                  <Field label="Entreprise" required>
+                    <input
+                      type="text"
+                      required
+                      value={data.company}
+                      onChange={(e) => update("company", e.target.value)}
                     />
-                  ))}
-                </div>
-              </Field>
-            </section>
-          )}
-
-          {step === 4 && (
-            <section className="space-y-8 animate-reveal">
-              <Field label="Quelle est votre priorité aujourd'hui ?" required>
-                <div className="grid grid-cols-1 gap-3">
-                  {PRIORITIES.map((p) => (
-                    <RadioCard
-                      key={p}
-                      name="priority"
-                      value={p}
-                      label={p}
-                      checked={data.priority === p}
-                      onChange={() => update("priority", p)}
+                  </Field>
+                  <Field label="Site internet (facultatif)">
+                    <input
+                      type="url"
+                      placeholder="https://"
+                      value={data.website}
+                      onChange={(e) => update("website", e.target.value)}
                     />
-                  ))}
-                </div>
-              </Field>
-              <Field
-                label="Décrivez brièvement votre fonctionnement actuel et les difficultés que vous rencontrez."
-                required
-              >
-                <textarea
-                  required
-                  rows={6}
-                  value={data.context}
-                  onChange={(e) => update("context", e.target.value)}
-                  className={`${inputCls} resize-y min-h-[140px]`}
-                />
-              </Field>
-            </section>
-          )}
+                  </Field>
+                </section>
+              )}
 
-          {error && (
-            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
-              {error}
-            </p>
-          )}
+              {step === 2 && (
+                <section className="animate-reveal">
+                  <Field label="Quel est ton métier ?" required>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Coach, consultant, formateur…"
+                      value={data.profession}
+                      onChange={(e) => update("profession", e.target.value)}
+                    />
+                  </Field>
+                  <Field label="Combien de clients accompagnes-tu chaque mois ?" required>
+                    <div className="checks">
+                      {CLIENTS.map((c) => (
+                        <RadioCard
+                          key={c.value}
+                          name="clients"
+                          value={c.value}
+                          label={c.label}
+                          checked={data.clientsPerMonth === c.value}
+                          onChange={() => update("clientsPerMonth", c.value)}
+                        />
+                      ))}
+                    </div>
+                  </Field>
+                </section>
+              )}
 
-          <div className="flex flex-col-reverse sm:flex-row gap-3 sm:justify-between pt-4">
-            {step > 1 ? (
-              <button
-                type="button"
-                onClick={() => setStep((s) => s - 1)}
-                className="px-6 py-3 rounded-full bg-card text-sm font-medium pop-shadow pop-press"
-              >
-                ← Précédent
-              </button>
-            ) : (
-              <Link
-                to="/"
-                className="px-6 py-3 rounded-full bg-card text-sm font-medium pop-shadow pop-press text-center"
-              >
-                ← Retour
-              </Link>
-            )}
+              {step === 3 && (
+                <section className="animate-reveal">
+                  <Field
+                    label="Quelles tâches te prennent le plus de temps ?"
+                    hint="Plusieurs choix possibles"
+                    required
+                  >
+                    <div className="checks">
+                      {TASKS.map((t) => (
+                        <CheckboxCard
+                          key={t}
+                          label={t}
+                          checked={data.timeConsumingTasks.includes(t)}
+                          onChange={() => toggle("timeConsumingTasks", t)}
+                        />
+                      ))}
+                    </div>
+                  </Field>
+                  <Field
+                    label="Quels outils utilises-tu actuellement ?"
+                    hint="Plusieurs choix possibles"
+                  >
+                    <div className="checks">
+                      {TOOLS.map((t) => (
+                        <CheckboxCard
+                          key={t}
+                          label={t}
+                          checked={data.tools.includes(t)}
+                          onChange={() => toggle("tools", t)}
+                        />
+                      ))}
+                    </div>
+                  </Field>
+                </section>
+              )}
 
-            {step < STEPS ? (
-              <button
-                type="button"
-                disabled={!canNext}
-                onClick={() => setStep((s) => s + 1)}
-                className="px-8 py-3 rounded-full bg-foreground text-background text-sm font-semibold pop-shadow pop-press disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                Continuer →
-              </button>
-            ) : (
-              <button
-                type="submit"
-                disabled={!canNext || submitting}
-                className="px-8 py-3 rounded-full bg-coral text-primary-foreground text-sm font-semibold pop-shadow pop-press disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {submitting ? "Envoi en cours…" : "Recevoir mon analyse personnalisée"}
-              </button>
-            )}
+              {step === 4 && (
+                <section className="animate-reveal">
+                  <Field label="Quelle est ta priorité aujourd'hui ?" required>
+                    <div className="checks one">
+                      {PRIORITIES.map((p) => (
+                        <RadioCard
+                          key={p}
+                          name="priority"
+                          value={p}
+                          label={p}
+                          checked={data.priority === p}
+                          onChange={() => update("priority", p)}
+                        />
+                      ))}
+                    </div>
+                  </Field>
+                  <Field
+                    label="Décris brièvement ton fonctionnement actuel et les difficultés que tu rencontres."
+                    required
+                  >
+                    <textarea
+                      required
+                      rows={6}
+                      value={data.context}
+                      onChange={(e) => update("context", e.target.value)}
+                    />
+                  </Field>
+                </section>
+              )}
+
+              {error && <p className="form-error">{error}</p>}
+
+              <div className="actions">
+                {step > 1 ? (
+                  <button type="button" onClick={() => setStep((s) => s - 1)} className="btn">
+                    ← Précédent
+                  </button>
+                ) : (
+                  <Link to="/" className="btn">
+                    ← Retour
+                  </Link>
+                )}
+
+                {step < STEPS ? (
+                  <button
+                    type="button"
+                    disabled={!canNext}
+                    onClick={() => setStep((s) => s + 1)}
+                    className="btn j"
+                  >
+                    Continuer →
+                  </button>
+                ) : (
+                  <button type="submit" disabled={!canNext || submitting} className="btn main">
+                    {submitting ? "Envoi en cours…" : "Recevoir mon analyse personnalisée"}
+                  </button>
+                )}
+              </div>
+            </form>
           </div>
-        </form>
+        </section>
       </main>
+      <PageFooter />
     </div>
   );
 }
 
-const inputCls =
-  "w-full px-4 py-3 rounded-xl bg-card border-2 border-border focus:border-ink focus:outline-none text-sm transition-all";
+function PageFooter() {
+  return (
+    <footer>
+      <div className="wrap">
+        <span className="footer-logo">Jetassiste</span>
+        <span>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> ·{" "}
+          <Link to="/mentions-legales">Mentions légales</Link>
+        </span>
+      </div>
+    </footer>
+  );
+}
 
 function Field({
   label,
@@ -437,12 +430,12 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block">
-      <span className="block text-sm font-medium mb-2">
+    <label>
+      <span>
         {label}
-        {required && <span className="text-accent ml-1">*</span>}
+        {required && <span className="req">*</span>}
       </span>
-      {hint && <span className="block text-xs text-muted mb-3">{hint}</span>}
+      {hint && <span className="hint">{hint}</span>}
       {children}
     </label>
   );
@@ -462,27 +455,9 @@ function RadioCard({
   onChange: () => void;
 }) {
   return (
-    <label
-      className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all pop-shadow ${
-        checked ? "bg-accent-soft" : "bg-card"
-      }`}
-    >
-      <input
-        type="radio"
-        name={name}
-        value={value}
-        checked={checked}
-        onChange={onChange}
-        className="sr-only"
-      />
-      <span
-        className={`size-4 rounded-full border-2 grid place-items-center shrink-0 ${
-          checked ? "border-ink" : "border-ink/40"
-        }`}
-      >
-        {checked && <span className="size-2 rounded-full bg-accent" />}
-      </span>
-      <span className="text-sm">{label}</span>
+    <label className={checked ? "on" : undefined}>
+      <input type="radio" name={name} value={value} checked={checked} onChange={onChange} />
+      <span>{label}</span>
     </label>
   );
 }
@@ -497,29 +472,9 @@ function CheckboxCard({
   onChange: () => void;
 }) {
   return (
-    <label
-      className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all pop-shadow ${
-        checked ? "bg-accent-soft" : "bg-card"
-      }`}
-    >
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        className="sr-only"
-      />
-      <span
-        className={`size-4 rounded-md border-2 grid place-items-center shrink-0 ${
-          checked ? "border-ink bg-accent text-accent-foreground" : "border-ink/40"
-        }`}
-      >
-        {checked && (
-          <svg viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M2.5 6.5L5 9l4.5-5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        )}
-      </span>
-      <span className="text-sm">{label}</span>
+    <label className={checked ? "on" : undefined}>
+      <input type="checkbox" checked={checked} onChange={onChange} />
+      <span>{label}</span>
     </label>
   );
 }

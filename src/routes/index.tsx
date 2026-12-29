@@ -3,15 +3,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { CONTACT_EMAIL, WHATSAPP_GREETING, WHATSAPP_NUMBER, isCoachsIdentityValid } from "@/lib/coachs-form";
 import { FIRST_CALL_MINUTES } from "@/lib/first-call";
+import { HOME_DESCRIPTION } from "@/lib/site";
 import coachsCss from "@/styles/coachs.css?url";
 
 const WHATSAPP = WHATSAPP_NUMBER;
 const BOOKING_URL = "https://cal.com/aina261/30min";
 const title = "Jetassiste – Récupère 10 à 20 heures par semaine";
-const description = `Coach, je prends en charge ton admin, tes paiements, ton contenu et tes ateliers, et on automatise ce qui peut l'être. Appel offert de ${FIRST_CALL_MINUTES} min, 3 places par mois.`;
+const description = HOME_DESCRIPTION;
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }],
+    meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "twitter:title", content: title }, { name: "twitter:description", content: description }],
     links: [
       { rel: "stylesheet", href: coachsCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

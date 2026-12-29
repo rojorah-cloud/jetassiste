@@ -1,219 +1,152 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { StrawberryMascot } from "@/components/StrawberryMascot";
+import { CONTACT_EMAIL } from "@/lib/coachs-form";
+import { COACHS_FONTS_URL, SITE_URL } from "@/lib/site";
+import coachsCss from "@/styles/coachs.css?url";
+import pagesCss from "@/styles/pages-coachs.css?url";
+
+const title = "Contact — Jetassiste";
+const shareDescription = "Une question, un projet ? Écris-moi et je te réponds sous 1 jour ouvré.";
+const pageUrl = `${SITE_URL}/contact`;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Jetassiste" },
+      { title },
       {
         name: "description",
         content:
-          "Contactez Jetassiste pour discuter de vos besoins en opérations, automatisation et IA. Réponse sous 48h ouvrées.",
+          "Contacte Jetassiste pour discuter de tes besoins en opérations, automatisation et IA. Réponse sous 1 jour ouvré.",
       },
-      { property: "og:title", content: "Contact — Jetassiste" },
+      { property: "og:title", content: title },
       { property: "og:type", content: "website" },
-      {
-        property: "og:description",
-        content:
-          "Une question, un projet ? Écrivez-moi et je vous réponds sous 48h ouvrées.",
-      },
-      { property: "og:url", content: "/contact" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Contact — Jetassiste" },
-      {
-        name: "twitter:description",
-        content: "Une question, un projet ? Écrivez-moi et je vous réponds sous 48h ouvrées.",
-      },
+      { property: "og:description", content: shareDescription },
+      { property: "og:url", content: pageUrl },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: shareDescription },
     ],
-    links: [{ rel: "canonical", href: "/contact" }],
+    links: [
+      { rel: "canonical", href: pageUrl },
+      { rel: "stylesheet", href: coachsCss },
+      { rel: "stylesheet", href: pagesCss },
+      { rel: "stylesheet", href: COACHS_FONTS_URL },
+    ],
   }),
   component: ContactPage,
 });
 
-const EMAIL = "contact@coulisses2tonsucces.com";
-
 const infos = [
   {
     tag: "Email",
-    title: "Écrivez-moi directement",
-    text: EMAIL,
-    href: `mailto:${EMAIL}`,
+    title: "Écris-moi directement",
+    text: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
     action: "Envoyer un message",
+    internal: false,
   },
   {
     tag: "Audit",
     title: "Recevoir un audit personnalisé",
-    text: "Répondez à quelques questions pour recevoir une analyse adaptée à votre activité.",
+    text: "Réponds à quelques questions pour recevoir une analyse adaptée à ton activité.",
     href: "/audit",
     action: "Démarrer l'audit",
     internal: true,
   },
-  {
-    tag: "Blog",
-    title: "Explorer les ressources",
-    text: "Articles, méthodes et retours d'expérience sur l'automatisation des activités de services.",
-    href: "https://blog.jetassiste.com",
-    action: "Lire le blog",
-    external: true,
-  },
-];
+] as const;
 
 function ContactPage() {
   return (
-    <div className="theme-pop min-h-screen bg-background text-foreground font-sans flex flex-col">
-      {/* Nav */}
-      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          <Link
-            to="/"
-            className="font-display italic text-xl font-semibold tracking-tight"
-          >
-            Jetassiste.
+    <div className="coachs-page sub-page">
+      <header>
+        <div className="wrap">
+          <Link className="logo" to="/">
+            Jetassiste
           </Link>
-          <div className="hidden md:flex gap-8 text-xs font-medium uppercase tracking-widest text-muted">
-            <Link to="/" className="hover:text-foreground transition-colors">
-              Accueil
+          <nav>
+            <Link className="lk" to="/">
+              ACCUEIL
             </Link>
-            <a
-              href="https://blog.jetassiste.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-            >
-              Blog
-            </a>
-            <Link to="/contact" className="text-foreground transition-colors">
-              Contact
+            <Link className="lk on" to="/contact">
+              CONTACT
             </Link>
+            <Link className="btn" to="/audit">
+              AUDIT GRATUIT
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="narrow center-block">
+            <p className="sur">Contact</p>
+            <h1>Discutons de tes besoins.</h1>
+            <p className="lead douce">
+              Une question, un projet, une envie de simplifier ton quotidien ? Écris-moi directement
+              et je te réponds sous 1 jour ouvré.
+            </p>
           </div>
-          <Link
-            to="/audit"
-            className="text-[11px] font-semibold uppercase tracking-widest px-4 py-2 rounded-full bg-card pop-shadow pop-press"
-          >
-            Audit gratuit
-          </Link>
-        </div>
-      </nav>
+        </section>
 
-      {/* Hero */}
-      <section className="px-6 pt-20 pb-16 max-w-2xl mx-auto text-center">
-        <StrawberryMascot className="w-24 mx-auto mb-8 animate-floaty" />
-        <div className="inline-block px-4 py-0.5 mb-8 rounded-full bg-coral pop-shadow">
-          <span className="font-script text-xl text-primary-foreground">
-            Contact
-          </span>
-        </div>
-        <h1 className="font-display text-4xl md:text-5xl leading-[1.08] text-balance mb-6">
-          Discutons de vos besoins.
-        </h1>
-        <p className="text-muted text-lg leading-relaxed text-pretty">
-          Une question, un projet, une envie de simplifier votre quotidien ?
-          Écrivez-moi directement et je vous réponds sous 48h ouvrées.
-        </p>
-      </section>
-
-      {/* Cards */}
-      <section className="px-6 pb-16 flex-1">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-          {infos.map((info) => (
-            <article
-              key={info.title}
-              className="p-8 pop-shadow bg-card rounded-2xl flex flex-col"
-            >
-              <span className="font-mono text-[10px] text-muted block mb-4 uppercase tracking-widest">
-                {info.tag}
-              </span>
-              <h2 className="font-display text-2xl mb-4 leading-snug">
-                {info.title}
-              </h2>
-              <p className="text-muted text-sm leading-relaxed mb-8 break-words">
-                {info.text}
-              </p>
-              {info.internal ? (
-                <Link
-                  to={info.href}
-                  className="mt-auto inline-block px-6 py-3 bg-foreground text-background text-xs font-semibold uppercase tracking-widest rounded-full pop-shadow pop-press text-center"
-                >
-                  {info.action}
-                </Link>
-              ) : (
-                <a
-                  href={info.href}
-                  target={info.external ? "_blank" : undefined}
-                  rel={info.external ? "noopener noreferrer" : undefined}
-                  className="mt-auto inline-block px-6 py-3 bg-foreground text-background text-xs font-semibold uppercase tracking-widest rounded-full pop-shadow pop-press text-center"
-                >
-                  {info.action}
-                </a>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Bottom reassurance */}
-      <section className="bg-sand border-y border-border py-16 px-6">
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="font-display italic text-xl md:text-2xl leading-snug text-foreground">
-            « Chaque conversation commence par une écoute. Décrivez-moi votre
-            fonctionnement actuel, je vous réponds avec des pistes concrètes. »
-          </p>
-          <p className="mt-6 font-mono text-[10px] uppercase tracking-widest text-muted">
-            Réponse sous 48h ouvrées · 100% confidentiel
-          </p>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-foreground text-background/60 px-6 py-16 text-xs">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-background/10">
-            <div className="md:col-span-2">
-              <p className="text-background mb-3 font-display italic text-2xl tracking-normal inline-flex items-center gap-2">
-                Jetassiste.
-                <StrawberryMascot className="w-7 animate-floaty" />
-              </p>
-              <p className="leading-relaxed max-w-sm">
-                Consultante en opérations IA et automatisation pour
-                entrepreneurs, coachs et consultants.
-              </p>
-            </div>
-            <div>
-              <p className="text-background mb-4 uppercase tracking-widest text-[10px] font-semibold">
-                Liens utiles
-              </p>
-              <ul className="space-y-3">
-                <li>
-                  <Link to="/" className="hover:text-background transition-colors">
-                    Accueil
+        <section className="tight">
+          <div className="narrow cards2">
+            {infos.map((info) => (
+              <article key={info.title} className="card lg sticker">
+                <span className="pill mono yellow">{info.tag}</span>
+                <h2 className="fs26">{info.title}</h2>
+                <p className="douce">{info.text}</p>
+                {info.internal ? (
+                  <Link to="/audit" className="btn push self-start">
+                    {info.action}
                   </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="hover:text-background transition-colors">
-                    Contact
-                  </Link>
-                </li>
-                <li>
-                  <a
-                    href="https://blog.jetassiste.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-background transition-colors"
-                  >
-                    Blog
+                ) : (
+                  <a href={info.href} className="btn main push self-start">
+                    {info.action}
                   </a>
-                </li>
-                <li>
-                  <Link to="/audit" className="hover:text-background transition-colors">
-                    Audit gratuit
-                  </Link>
-                </li>
-              </ul>
-            </div>
+                )}
+              </article>
+            ))}
           </div>
-          <p className="mt-8 text-[10px] uppercase tracking-widest text-center md:text-left">
-            © {new Date().getFullYear()} Jetassiste
-          </p>
+        </section>
+
+        <section className="alt">
+          <div className="narrow center-block">
+            <p className="quote">
+              « Chaque conversation commence par une écoute. Décris-moi ton fonctionnement actuel,
+              je te réponds avec des pistes concrètes. »
+            </p>
+            <p className="mono douce">Réponse sous 1 jour ouvré · 100% confidentiel</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className="wrap">
+          <div className="about-col">
+            <span className="footer-logo">Jetassiste</span>
+            <p>
+              Consultante en opérations IA et automatisation pour entrepreneurs, coachs et
+              consultants.
+            </p>
+          </div>
+          <div>
+            <p className="mono">Liens utiles</p>
+            <ul>
+              <li>
+                <Link to="/">Accueil</Link>
+              </li>
+              <li>
+                <Link to="/contact">Contact</Link>
+              </li>
+              <li>
+                <Link to="/audit">Audit gratuit</Link>
+              </li>
+              <li>
+                <Link to="/mentions-legales">Mentions légales</Link>
+              </li>
+            </ul>
+          </div>
+          <p className="legal-line">© {new Date().getFullYear()} Jetassiste</p>
         </div>
       </footer>
     </div>
