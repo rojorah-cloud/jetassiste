@@ -125,8 +125,7 @@ function ContactPage() {
           <div className="about-col">
             <span className="footer-logo">Jetassiste</span>
             <p>
-              Consultante en opérations IA et automatisation pour entrepreneurs, coachs et
-              consultants.
+              Consultante en opérations IA et automatisation pour les coachs.
             </p>
           </div>
           <div>

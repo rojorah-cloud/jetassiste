@@ -279,7 +279,7 @@ function AuditPage() {
                     <input
                       type="text"
                       required
-                      placeholder="Coach, consultant, formateur…"
+                      placeholder="Coach business, coach de vie, coach sportif…"
                       value={data.profession}
                       onChange={(e) => update("profession", e.target.value)}
                     />

@@ -181,7 +181,7 @@ function CoachsPage() {
         <div className="stack gap22">
           <span className="pill mono yellow">Pour les coachs dont l'activité grandit</span>
           <h1>Récupère <span className="hl">10 à 20 heures</span> par semaine. Je m'occupe du reste.</h1>
-          <p className="lead">Ton admin, tes paiements, ton contenu, tes ateliers : je prends tout en charge. Et en un mois, on met en place ce qui peut tourner sans toi. Le temps gagné dépend de ton activité : on l'estime ensemble pendant l'appel.</p>
+          <p className="lead">Ton admin, tes paiements, ton contenu, tes ateliers : en un mois, on met en place ce qui peut tourner sans toi. Ensuite, si tu veux, je prends le suivi en charge chaque mois. Le temps gagné dépend de ton activité : on l'estime ensemble pendant l'appel.</p>
           <div className="ctas"><a className="btn main" href="#diagnostic">Réserver mon appel offert</a><a href="#offre" className="fw600">Voir l'offre</a></div>
           <div className="reassure"><span>{FIRST_CALL_MINUTES} min offertes</span><span>Tu repars avec tes 3 priorités</span><span>Objectif atteint ou je continue</span><span>3 places par mois</span></div>
         </div>
@@ -206,12 +206,12 @@ function CoachsPage() {
           <div className="card"><h3>Une assistante, c'est un grand pas</h3><p className="douce">Recruter, former, payer chaque mois. Ce n'est pas toujours le bon moment.</p></div>
         </div>
         <div className="notfor grid w gap32">
-          <div className="stack gap10"><h3>On est faites pour travailler ensemble si...</h3><ul className="dots"><li>Tu as déjà des clients réguliers et une offre qui se vend</li><li>Tu sens que l'organisation te freine plus que le manque de clients</li><li>Tu es prête à déléguer, et à me faire confiance sur l'exécution</li></ul></div>
+          <div className="stack gap10"><h3>On va bien travailler ensemble si...</h3><ul className="dots"><li>Tu as déjà des clients réguliers et une offre qui se vend</li><li>Tu sens que l'organisation te freine plus que le manque de clients</li><li>Tu as envie de déléguer, et de me faire confiance sur l'exécution</li></ul></div>
           <div className="stack gap10"><h3>Ce n'est sans doute pas le bon moment si...</h3><ul className="dots"><li>Tu cherches encore tes premiers clients</li><li>Tu préfères apprendre à tout faire toi-même</li></ul></div>
         </div>
       </div></section>
       <section id="taches"><div className="wrap">
-        <div className="head"><p className="sur">Ce que je prends en charge</p><h2>Tout ce qui t'éloigne de tes <span className="hl">clients</span>.</h2><p className="lead">Pas seulement l'admin. Tout ce dont tu as besoin de te défaire pour te sentir plus légère : je m'en occupe.</p><p><strong>Coche ce que tu fais encore toi-même.</strong> On partira de là pendant l'appel.</p></div>
+        <div className="head"><p className="sur">Ce que je prends en charge</p><h2>Tout ce qui t'éloigne de tes <span className="hl">clients</span>.</h2><p className="lead">Pas seulement l'admin. Tout ce dont tu as besoin de te défaire pour souffler : on l'automatise, ou je m'en occupe dans le pilotage mensuel.</p><p><strong>Coche ce que tu fais encore toi-même.</strong> On partira de là pendant l'appel.</p></div>
         <div className="grid">
           {groups.map(group => <div className="card" key={group.category}><h3>{group.title}</h3><div className="tick">{group.tasks.map(task => <label key={task}><input type="checkbox" data-cat={group.category} checked={checked.includes(task)} onChange={event => toggleTask(task, group.category, event.target.checked)} /><span>{task}</span></label>)}</div></div>)}
           <div className="card flat green"><h3>Et le reste ?</h3><p className="douce">Chaque activité est différente. Ce qui te pèse et qui n'est pas dans cette liste, on en parle pendant l'appel.</p></div>
@@ -221,7 +221,7 @@ function CoachsPage() {
       <section className="alt"><div className="wrap">
         <div className="head"><p className="sur">Comment je t'aide</p><h2>Pour chaque tâche, la <span className="hl">bonne façon</span> de faire.</h2><p className="lead">Pendant l'appel, on regarde ensemble chaque tâche et on choisit : je m'en occupe, on l'automatise, ou on l'agentise. Tu n'as rien à apprendre ni à configurer.</p></div>
         <div className="grid">
-          <div className="card lg"><span className="pill mono">Je m'en occupe</span><h3 className="fs24">Ce qui demande une personne</h3><p className="douce">Le relationnel, les cas particuliers, ce qui demande du jugement. Je le fais, avec soin.</p></div>
+          <div className="card lg"><span className="pill mono">Je m'en occupe</span><h3 className="fs24">Ce qui demande une personne</h3><p className="douce">Le relationnel, les cas particuliers, ce qui demande du jugement. Je le fais, avec soin, dans le pilotage mensuel.</p></div>
           <div className="card lg"><span className="pill mono yellow">On l'automatise</span><h3 className="fs24">Ce qui se fait toujours pareil</h3><p className="douce">Une règle fixe : quand ceci arrive, cela se fait. Pas d'IA, pas de réflexion, juste zéro oubli.</p><ul className="dots"><li>Un client réserve : confirmation, questionnaire et lien visio partent seuls</li><li>Un paiement arrive : la facture part</li><li>La veille d'une séance : rappel envoyé</li></ul></div>
           <div className="card lg"><span className="pill mono mint">On l'agentise</span><h3 className="fs24">Ce qui demande de lire ou d'écrire</h3><p className="douce">Un assistant IA réglé sur ta méthode et ton ton. Il prépare, tu relis.</p><ul className="dots"><li>Le compte-rendu et le plan d'action d'une séance</li><li>Les réponses à tes messages les plus fréquents</li><li>Une séance ou un live transformés en posts</li></ul></div>
         </div>
@@ -234,7 +234,7 @@ function CoachsPage() {
           <div className="card lg"><span className="pill mono">Aujourd'hui</span><h3 className="fs24">Tu fais tout à la main</h3><ul className="dots"><li>Tu envoies le contrat, puis la facture</li><li>Tu envoies le questionnaire et le lien de la visio</li><li>Tu l'ajoutes dans ton suivi</li><li>Tu penses à lui rappeler sa séance</li><li>Après la séance, tu rédiges le compte-rendu le soir</li></ul></div>
           <div className="card lg green"><span className="pill mono mint">Avec ton système</span><h3 className="fs24">Tu accueilles ton client. C'est tout.</h3><ul className="dots"><li>Il paie : contrat, facture, questionnaire et lien partent seuls</li><li>Il entre dans ton suivi, sans que tu y penses</li><li>La veille, il reçoit son rappel</li><li>Après la séance, le compte-rendu est prêt. Tu le relis, tu l'envoies</li><li>Et je garde un œil sur le tout</li></ul></div>
         </div>
-        <div className="card lg flat mt32"><h3 className="fs24">Tu gardes la main.</h3><p>Avant d'activer quoi que ce soit, tu relis et tu valides chaque message qui partira chez tes clients. Rien ne se fait dans ton dos, et c'est toujours ta voix qu'ils entendent.</p></div>
+        <div className="card lg flat mt32"><h3 className="fs24">Tu gardes la main.</h3><p>Avant d'activer quoi que ce soit, tu relis et tu valides chaque modèle de message qui partira chez tes clients. Rien ne se fait dans ton dos, et c'est toujours ta voix qu'ils entendent.</p></div>
       </div></section>
       <section id="mois" className="alt"><div className="wrap">
         <div className="head"><p className="sur">Comment ça marche</p><h2>Un objectif. <span className="hl">Un mois</span> pour l'atteindre.</h2><p className="lead">Pas de compteur d'heures. On choisit ensemble un objectif pendant l'appel. Ensuite, je fais le nécessaire pour l'atteindre en un mois.</p></div>
@@ -243,7 +243,7 @@ function CoachsPage() {
           <div><span className="num">1</span><h3>Semaine 1</h3><p className="douce">Je prends le temps de bien comprendre ton activité. Les premières automatisations simples tournent déjà.</p></div>
           <div><span className="num">2</span><h3>Semaines 2 à 4</h3><p className="douce">Je construis le reste, et ton assistant IA si on en a prévu un. Je teste tout.</p></div>
           <div><span className="num">3</span><h3>Fin du mois</h3><p className="douce">Une visio pour te montrer comment tout fonctionne. Tu repars avec tes tutos et ton manuel.</p></div>
-          <div><span className="num">4</span><h3>Et après ?</h3><p className="douce">Tu pilotes toi-même. Ou tu me laisses piloter. C'est toi qui choisis.</p></div>
+          <div><span className="num">4</span><h3>Et après ?</h3><p className="douce">Tu pilotes toi-même. Ou tu nous laisses piloter, mon équipe ou moi. C'est toi qui choisis.</p></div>
         </div>
         <div className="ctaline"><a className="btn" href="#diagnostic">Réserver mon appel</a><p>Ce qu'il te demande, à toi : l'appel, quelques validations pendant le mois, et la visio finale.</p></div>
       </div></section>
@@ -258,7 +258,7 @@ function CoachsPage() {
             <h3 className="fs28">Ton système sur mesure</h3>
             <p><span className="price">399 €</span> <span className="douce">TTC</span> &nbsp;<span className="strike">590 € TTC</span></p>
             <p className="douce small">En 1 fois, ou en 2 fois (2 × 199,50 €), au choix.</p>
-            <p className="medium"><strong>3 coachs par mois seulement</strong>, pour que chacune ait toute mon attention.</p>
+            <p className="medium"><strong>3 coachs par mois seulement</strong>, pour donner à chaque coach toute mon attention.</p>
             <ul className="dots"><li>L'appel et un objectif fixé ensemble</li><li><strong>Jusqu'à 3 automatisations</strong>, choisies selon ton objectif</li><li><strong>Un assistant IA</strong> réglé sur ta méthode et ton style, si ton activité en a besoin</li><li>Les premières automatisations en place dès la semaine 1</li><li>La visio de prise en main en fin de mois</li><li>Les tutos vidéo et ton manuel, à vie</li></ul>
             <div className="stack price-note"><p><strong>Pourquoi ce prix ?</strong></p><p className="douce medium24">Je lance cette offre pour les coachs, et je veux construire mes premiers résultats avec toi. Pas de piège : en échange, je te demanderai seulement ton avis honnête à la fin du mois.</p></div>
             <p className="douce small">Tu as déjà des automatisations ? Je les reprends, je les répare et je les connecte. Tu pars de zéro ? On commence par celles qui te font gagner le plus de temps.</p>
@@ -277,7 +277,7 @@ function CoachsPage() {
                   <li>Un point ensemble chaque mois, avec moi.</li>
                   <li>Jusqu'à 5 h par semaine de mon temps, réservées pour toi</li>
                   <li>Pilotage : je fais tourner, je surveille et j'ajuste ton système</li>
-                  <li>Disponibilité : réponse en 1 jour ouvré au plus, jamais plus de 24 h</li>
+                  <li>Disponibilité : réponse en 1 jour ouvré au plus</li>
                   <li>Je repère et je mets en place les prochaines automatisations</li>
                   <li>Je tiens tes procédures à jour</li>
                 </ul>
@@ -291,25 +291,25 @@ function CoachsPage() {
                   <li>Un point ensemble chaque mois avec mon équipe, et un bilan chaque trimestre avec moi.</li>
                   <li>Jusqu'à 5 h par semaine de temps réservé pour toi</li>
                   <li>Même suivi : pilotage, ajustements, procédures à jour, prochaines automatisations</li>
-                  <li>Réponse en 1 jour ouvré au plus, jamais plus de 24 h</li>
+                  <li>Réponse en 1 jour ouvré au plus</li>
                 </ul>
               </div>
             </div>
-            <p className="douce">Mon temps est limité. Mon équipe me permet d'accueillir plus de coachs, avec un tarif plus doux et le même système, construit par moi.</p>
+            <p className="douce">Mon temps est limité. Mon équipe me permet de suivre plus de coachs après leur mise en place, avec un tarif plus doux et le même système, construit par moi.</p>
             <ul className="dots"><li>Les heures non utilisées ne sont pas reportées</li><li>Tu arrêtes quand tu veux : tout reste chez toi</li></ul>
             <div className="stack extra"><p><strong>Besoin de moi sur d'autres tâches ?</strong></p><p className="douce">On en parle, et je te fais un devis selon tes besoins.</p></div>
           </div>
         </div>
         <div className="grid w center gap32 mt48">
-          <div className="stack"><p className="sur">Ma promesse</p><h2>Ton objectif atteint, <span className="hl l">ou je continue</span>.</h2><p className="lead">Si on n'atteint pas l'objectif fixé ensemble au bout du mois, je continue sans frais jusqu'à ce qu'il le soit.</p><p className="lead">Et ton système t'appartient, pour de bon. Je ne suis pas indispensable, et je le veux ainsi. Si tu me gardes comme pilote, c'est parce que tu en as envie, pas parce que tu y es obligée.</p></div>
+          <div className="stack"><p className="sur">Ma promesse</p><h2>Ton objectif atteint, <span className="hl l">ou je continue</span>.</h2><p className="lead">Si on n'atteint pas l'objectif fixé ensemble au bout du mois, je continue sans frais jusqu'à ce qu'il le soit.</p><p className="lead">Et ton système t'appartient, pour de bon. Je ne suis pas indispensable, et je le veux ainsi. Si tu me gardes comme pilote, c'est parce que tu en as envie, pas par obligation.</p></div>
           <div className="card lg"><p className="sur">Tu gardes, quoi qu'il arrive</p><ul className="clean"><li><Check /><span>Tous tes outils et tes comptes, à ton nom</span></li><li><Check /><span>Ton assistant IA, si on en a créé un</span></li><li><Check /><span>Des tutos vidéo pour chaque automatisation, à vie</span></li><li><Check /><span>Ton manuel de fonctionnement, écrit simplement</span></li></ul></div>
         </div>
       </div></section>
       <section><div className="wrap">
         <div className="head"><p className="sur">Pour comparer</p><h2>Plus souple qu'une embauche. <span className="hl l">Plus concret</span> qu'une formation.</h2></div>
         <div className="tbox"><table><thead><tr><th className="mono"></th><th className="mono">Formation IA</th><th className="mono">Assistante</th><th className="mono me">Jetassiste</th></tr></thead><tbody>
-          <tr><th scope="row">Qui fait le travail ?</th><td>Toi</td><td>Elle, à la main</td><td className="me">Moi, et les outils que je construis</td></tr>
-          <tr><th scope="row">Le soir et le week-end</th><td>Non</td><td>Rarement</td><td className="me">Tes automatisations tournent sans pause. Moi, je suis disponible aux horaires qu'on définit ensemble.</td></tr>
+          <tr><th scope="row">Qui fait le travail ?</th><td>Toi</td><td>Elle, à la main</td><td className="me">Moi ou mon équipe, et les outils que je construis</td></tr>
+          <tr><th scope="row">Le soir et le week-end</th><td>Non</td><td>Rarement</td><td className="me">Tes automatisations tournent sans pause. Mon équipe et moi, on est disponibles aux horaires qu'on définit ensemble.</td></tr>
           <tr><th scope="row">Engagement</th><td>Ton temps d'apprentissage</td><td>Contrat, recrutement, formation</td><td className="me">Aucun</td></tr>
           <tr><th scope="row">Si tu arrêtes</th><td>Tu gardes la théorie</td><td>Tout repart avec elle</td><td className="me">Tout reste chez toi</td></tr>
         </tbody></table></div>
@@ -318,8 +318,8 @@ function CoachsPage() {
         <div className="head"><p className="sur">Tes questions</p><h2>Ce qu'on me demande <span className="hl">souvent</span>.</h2></div>
         <div className="stack">
           <details><summary>L'appel, c'est un appel de vente ?</summary><p>C'est d'abord un appel pour toi. Pendant 30 à 45 minutes, tu me montres comment fonctionne ton activité et on regarde ta semaine, et tu repars avec tes priorités et un objectif clair. Si mon offre peut t'aider, je te la présente. Sinon, je te le dis franchement.</p></details>
-          <details><summary>Je n'ai jamais délégué. J'ai peur de perdre le contrôle.</summary><p>C'est normal, et c'est pour ça qu'on avance pas à pas. Tu valides chaque message avant qu'il parte. Tu vois tout ce qui est en place dans ton manuel. Et tu peux arrêter à tout moment.</p></details>
-          <details><summary>On travaille sur quels horaires ?</summary><p>Je suis à Madagascar, avec 1 h ou 2 h d'avance sur la France selon la saison. On s'organise sur tes horaires, en tenant compte de ce décalage. On peut aussi travailler en asynchrone : je te réponds en 1 jour ouvré au plus, jamais plus de 24 h. Tes automatisations, elles, tournent en continu.</p></details>
+          <details><summary>Je n'ai jamais délégué. J'ai peur de perdre le contrôle.</summary><p>C'est normal, et c'est pour ça qu'on avance pas à pas. Tu valides chaque modèle de message avant son activation. Tu vois tout ce qui est en place dans ton manuel. Et tu peux arrêter à tout moment.</p></details>
+          <details><summary>On travaille sur quels horaires ?</summary><p>Je suis à Madagascar, avec 1 h ou 2 h d'avance sur la France selon la saison. On s'organise sur tes horaires, en tenant compte de ce décalage. On peut aussi travailler en asynchrone : je te réponds en 1 jour ouvré au plus. Tes automatisations, elles, tournent en continu.</p></details>
           <details><summary>Je ne suis pas à l'aise avec la technique. C'est un problème ?</summary><p>Non, c'est même le principe. Je m'occupe de tout, tu utilises le résultat. Et en fin de mois, je te montre juste le nécessaire.</p></details>
           <details><summary>Combien de temps ça va me demander, à moi ?</summary><p>Très peu. L'appel, quelques validations pendant le mois quand j'ai besoin de ton avis, et la visio de prise en main à la fin.</p></details>
           <details><summary>Les abonnements aux outils sont-ils inclus ?</summary><p>Pendant la mise en place, je travaille avec mes propres outils. Une fois que tout fonctionne, on migre tout vers tes comptes, pour que ton système t'appartienne vraiment. Donc oui, à la fin, tu prends toi-même les abonnements aux outils nécessaires, comme Make ou l'IA de ton choix (Claude, ChatGPT...). Ils sont à ton nom et à ta charge. Pour te repérer : compte environ 30 € par mois pour démarrer, soit Make à partir d'environ 10 € et une IA comme Claude à environ 20 €. Le montant exact dépend de ce qu'on met en place. Les outils que tu utilises déjà ne changent pas. On choisit ensemble des formules adaptées à ton budget.</p></details>
@@ -327,8 +327,8 @@ function CoachsPage() {
           <details><summary>Et si l'objectif n'est pas atteint au bout du mois ?</summary><p>Je continue sans frais jusqu'à ce qu'il le soit. C'est pour ça qu'on le fixe ensemble dès l'appel : un objectif clair et réaliste pour ton activité.</p></details>
           <details><summary>Pourquoi seulement 3 coachs par mois ?</summary><p>Parce que chaque mise en place demande du temps pour bien comprendre ton activité. Je préfère en accompagner peu, mais bien.</p></details>
           <details><summary>Pourquoi pas un forfait en heures ?</summary><p>Parce que ce qui compte, c'est le résultat. On fixe un objectif ensemble, et je fais en sorte de l'atteindre en un mois. Le temps que ça me demande, c'est à moi de le gérer.</p></details>
-          <details><summary>Et la confidentialité de mes clients ?</summary><ul className="dots"><li>On signe un accord de confidentialité et un contrat de sous-traitance RGPD avant de commencer.</li><li>Tu me partages tes accès via Dashlane, un gestionnaire de mots de passe sécurisé. Aucun mot de passe ne passe par mail ou par message, et tu peux retirer le partage quand tu veux.</li><li>Les outils IA sont réglés pour ne pas apprendre à partir de tes données.</li><li>Je privilégie l'hébergement en Europe quand l'outil le permet.</li><li>Je n'utilise que les données nécessaires. À la fin, je supprime mes accès.</li></ul></details>
-          <details><summary>Que se passe-t-il après le mois ?</summary><p>Tu as une visio de prise en main, tes tutos et ton manuel. Tu peux tout piloter seule. Ou tu me laisses le faire, sans engagement.</p></details>
+          <details><summary>Et la confidentialité de mes clients ?</summary><ul className="dots"><li>On signe un accord de confidentialité et un contrat de sous-traitance RGPD avant de commencer.</li><li>Tu me partages tes accès via Dashlane, un gestionnaire de mots de passe sécurisé. Aucun mot de passe ne passe par mail ou par message, et tu peux retirer le partage quand tu veux.</li><li>Les outils IA sont réglés pour ne pas apprendre à partir de tes données.</li><li>Je privilégie l'hébergement en Europe quand l'outil le permet.</li><li>Je n'utilise que les données nécessaires. À la fin, mes accès et ceux de mon équipe sont supprimés.</li></ul></details>
+          <details><summary>Que se passe-t-il après le mois ?</summary><p>Tu as une visio de prise en main, tes tutos et ton manuel. Tu peux tout piloter toi-même. Ou tu nous laisses le faire, à mon équipe ou à moi, sans engagement.</p></details>
           <details><summary>Et si mon outil est un peu particulier ?</summary><p>10 ans d'assistanat, c'est beaucoup d'outils croisés. Si je ne le connais pas déjà, je m'y mets. Ton outil ne sera pas un frein.</p></details>
         </div>
       </div></section>
@@ -338,7 +338,7 @@ function CoachsPage() {
           <p className="lead">Et tu repars avec :</p>
           <div className="gain"><div><span className="num">1</span><strong>Tes 3 tâches à confier en priorité</strong><span className="douce">Celles qui te libèrent le plus de temps, le plus vite.</span></div><div><span className="num">2</span><strong>La bonne façon pour chacune</strong><span className="douce">Je m'en occupe, on l'automatise ou on l'agentise.</span></div><div><span className="num">3</span><strong>Un objectif clair pour le mois</strong><span className="douce">Ce qu'on peut viser ensemble, concrètement.</span></div></div>
           <p className="douce">Pas de vente forcée. Si ce n'est pas pour toi, je te le dis.</p>
-          <div className="steps3"><div><b>1</b><span>Tu réponds à 5 questions, en 2 minutes</span></div><div><b>2</b><span>Tu choisis ton créneau de 30 à 45 min</span></div><div><b>3</b><span>On fixe ton objectif ensemble</span></div></div>
+          <div className="steps3"><div><b>1</b><span>Tu réponds à quelques questions, en 2 minutes</span></div><div><b>2</b><span>Tu choisis ton créneau de 30 à 45 min</span></div><div><b>3</b><span>On fixe ton objectif ensemble</span></div></div>
         </div>
         {!result && <form id="form" className="card lg" noValidate onSubmit={submit}>
           <div className="two"><label>Ton prénom<input type="text" name="prenom" autoComplete="given-name" required /></label><label>Ton e-mail<input type="email" name="email" autoComplete="email" required /></label></div>

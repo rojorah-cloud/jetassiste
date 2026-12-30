@@ -53,9 +53,9 @@ function MentionsLegalesPage() {
       <p>Le site n'utilise pas de cookies publicitaires. La mesure d'audience Lovable est activée : elle n'utilise aucun cookie, ne stocke rien sur l'appareil du visiteur, ne conserve pas les adresses IP et n'identifie pas les visiteurs.</p>
       <p>Elle enregistre les pages visitées, la provenance des visites, le pays, le navigateur, le système d'exploitation, le type d'appareil, la durée des visites, la vitesse de chargement des pages, les erreurs et les clics sur les boutons et les liens. Sans bannière de consentement sur ce site, ces informations sont enregistrées pour chaque visiteur.</p>
       <p>Les données détaillées sont conservées pendant 90 jours et les résumés quotidiens pendant un an. Lovable collecte ces données pour nous. La <a href="https://lovable.dev/privacy" target="_blank" rel="noopener noreferrer">politique de confidentialité de Lovable</a> explique comment elles sont traitées.</p>
-      <p>Les polices sont chargées via Google Fonts : le navigateur transmet à Google les informations techniques nécessaires à leur téléchargement, dont l'adresse IP. L'ancien accueil charge les articles et leurs images depuis blog.jetassiste.com, dont le serveur reçoit les informations techniques de ces requêtes.</p>
+      <p>Les polices sont chargées via Google Fonts : le navigateur transmet à Google les informations techniques nécessaires à leur téléchargement, dont l'adresse IP.</p>
 
-      <h2>Mise à jour</h2><p>17 novembre 2026.</p>
+      <h2>Mise à jour</h2><p>29 décembre 2026.</p>
     </div></section></main>
     <footer><div className="wrap"><span className="footer-logo">Jetassiste</span><span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <Link to="/mentions-legales">Mentions légales</Link></span></div></footer>
   </div>;
